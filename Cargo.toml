@@ -1,0 +1,41 @@
+[package]
+name = "hippopay"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Unofficial Rust client for the HippoPay Slip API: verify Thai bank transfer slips via QR code"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/p2slip/hippopay-rust"
+documentation = "https://docs.rs/hippopay"
+keywords = ["hippopay", "slip", "promptpay", "thailand", "payment"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[features]
+default = ["rustls"]
+## Use rustls for TLS (default).
+rustls = ["reqwest/rustls"]
+## Use the platform's native TLS stack instead of rustls.
+native-tls = ["reqwest/native-tls"]
+## Enable the synchronous `hippopay::blocking::Client`.
+blocking = ["reqwest/blocking"]
+
+[dependencies]
+bytes = "1.12.2"
+chrono = { version = "0.4.45", default-features = false, features = ["serde", "std", "clock"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "http2", "system-proxy"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+url = "2.5.9"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6.5"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "blocking_verify"
+required-features = ["blocking"]
